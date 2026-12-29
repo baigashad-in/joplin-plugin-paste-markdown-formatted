@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "io.github.baigashad-in.paste-markdown-formatted",
+  "app_min_version": "3.7",
+  "version": "1.0.0",
+  "name": "Paste Markdown Formatted",
+  "description": "Ctrl+V turns Markdown and callouts into formatted text in the Rich Text Editor.",
+  "author": "baigashad-in",
+  "repository_url": "https://github.com/baigashad-in/joplin-plugin-paste-markdown-formatted",
+  "homepage_url": "https://github.com/baigashad-in/joplin-plugin-paste-markdown-formatted",
+  "keywords": ["paste", "markdown", "rich text", "callout"],
+  "categories": ["editor", "productivity"],
+  "platforms": ["desktop"]
+}

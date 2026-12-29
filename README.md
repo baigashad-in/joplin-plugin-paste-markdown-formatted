@@ -1,0 +1,25 @@
+# Paste Markdown Formatted
+
+A Joplin desktop plugin. In the Rich Text Editor, Ctrl+V turns copied
+Markdown into formatted text instead of plain symbols or a code block.
+
+## Use
+
+- **Ctrl+V:** pastes Markdown as formatted text
+- **Ctrl+Shift+V:** pastes the symbols as plain text
+- **Clipboard button:** always pastes as Markdown
+
+Colored callouts need the "Markdown Alerts and Formatting Commands"
+plugin, version 1.8.2 or newer.
+
+## Limits
+
+- Tested only on Windows with Joplin 3.7.27
+- Desktop only
+- Plain text lines that start with # may become headings
+- Text copied from websites is not converted, unless it has a callout
+
+## Install
+
+Download the .jpl file from Releases. In Joplin, open
+Tools > Options > Plugins > gear icon > Install from file.

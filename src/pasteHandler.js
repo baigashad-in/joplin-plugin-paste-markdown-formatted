@@ -2,6 +2,10 @@
   if (window.pasteMarkdownFormattedLoaded) return;
   window.pasteMarkdownFormattedLoaded = true;
 
+  const FORMATTING_TAGS =
+    'b, strong, i, em, u, s, del, mark, a, code, pre, blockquote, ' +
+    'h1, h2, h3, h4, h5, h6, ul, ol, table, img';
+
   let plainPaste = false;
 
   function isCallout(text) {
@@ -20,6 +24,16 @@
     ].some(function (rule) { return rule.test(text); });
   }
 
+  function hasRealFormatting(html) {
+    if (!html) return false;
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    return !!page.body.querySelector(FORMATTING_TAGS);
+  }
+
+  function isFromVsCode(clipboardData) {
+    return Array.from(clipboardData.types).includes('vscode-editor-data');
+  }
+
   function isInsideCode() {
     const selection = document.getSelection();
     const node = selection && selection.anchorNode;
@@ -28,8 +42,19 @@
     return !!(element && element.closest('pre, code, .joplin-editable'));
   }
 
+  function shouldConvert(clipboardData, text) {
+    if (isCallout(text)) return true;
+    if (!isMarkdown(text)) return false;
+    if (isFromVsCode(clipboardData)) return false;
+    return !hasRealFormatting(clipboardData.getData('text/html'));
+  }
+
   document.addEventListener('keydown', function (event) {
-    if (event.key && event.key.toLowerCase() === 'v') {
+    if (
+      event.key &&
+      (event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === 'v'
+    ) {
       plainPaste = event.shiftKey;
     }
   }, true);
@@ -43,9 +68,7 @@
     if (event.clipboardData.files.length || isInsideCode()) return;
 
     const text = event.clipboardData.getData('text/plain');
-    const hasHtml = !!event.clipboardData.getData('text/html');
-    if (!text) return;
-    if (!isCallout(text) && (hasHtml || !isMarkdown(text))) return;
+    if (!text || !shouldConvert(event.clipboardData, text)) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();

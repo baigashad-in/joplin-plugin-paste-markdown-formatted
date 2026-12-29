@@ -17,7 +17,9 @@ plugin, version 1.8.2 or newer.
 - Tested only on Windows with Joplin 3.7.27
 - Desktop only
 - Plain text lines that start with # may become headings
-- Text copied from websites is not converted, unless it has a callout
+- Text copied with real formatting, such as links or lists, is pasted
+  by Joplin as usual, unless it has a callout
+- A callout's icon may appear only after you revisit the note
 
 ## Install
 

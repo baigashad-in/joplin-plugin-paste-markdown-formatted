@@ -26,3 +26,7 @@ In Joplin, open Tools > Options > Plugins, search for
 
 You can also download the .jpl file from Releases and use
 gear icon > Install from file.
+
+## License
+
+License: MIT

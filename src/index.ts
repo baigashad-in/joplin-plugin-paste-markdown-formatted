@@ -1,6 +1,9 @@
+import joplin from 'api';
+import { ContentScriptType, ToolbarButtonLocation } from 'api/types';
+
 const SCRIPT_ID = 'pasteMarkdownFormatted';
 
-async function insertMarkdown(text) {
+async function insertMarkdown(text: string) {
   if (!text) return;
   const clean = text.replace(/\r\n/g, '\n');
   await joplin.commands.execute('insertText', clean);
@@ -9,12 +12,12 @@ async function insertMarkdown(text) {
 joplin.plugins.register({
   onStart: async function () {
     await joplin.contentScripts.register(
-      'markdownItPlugin',
+      ContentScriptType.MarkdownItPlugin,
       SCRIPT_ID,
       './contentScript.js'
     );
 
-    await joplin.contentScripts.onMessage(SCRIPT_ID, async function (message) {
+    await joplin.contentScripts.onMessage(SCRIPT_ID, async (message: any) => {
       if (message && message.type === 'paste') {
         await insertMarkdown(message.text);
       }
@@ -24,7 +27,7 @@ joplin.plugins.register({
       name: 'pasteMarkdownFormatted',
       label: 'Paste Markdown (formatted)',
       iconName: 'fas fa-paste',
-      execute: async function () {
+      execute: async () => {
         await insertMarkdown(await joplin.clipboard.readText());
       },
     });
@@ -32,7 +35,7 @@ joplin.plugins.register({
     await joplin.views.toolbarButtons.create(
       'pasteMarkdownFormattedButton',
       'pasteMarkdownFormatted',
-      'noteToolbar'
+      ToolbarButtonLocation.NoteToolbar
     );
   },
 });

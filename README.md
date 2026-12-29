@@ -21,5 +21,8 @@ plugin, version 1.8.2 or newer.
 
 ## Install
 
-Download the .jpl file from Releases. In Joplin, open
-Tools > Options > Plugins > gear icon > Install from file.
+In Joplin, open Tools > Options > Plugins, search for
+"Paste Markdown Formatted", and click Install.
+
+You can also download the .jpl file from Releases and use
+gear icon > Install from file.

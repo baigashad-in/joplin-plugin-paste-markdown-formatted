@@ -1,0 +1,87 @@
+#joplin-plugin-content {
+  width: 420px;
+}
+
+.paste-form {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  color: var(--joplin-color);
+  font-family: var(--joplin-font-family);
+  font-size: 14px;
+}
+
+.paste-form h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip-wide {
+  grid-column: 1 / -1;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+}
+
+.chip span {
+  display: block;
+  padding: 9px 4px;
+  border: 1px solid color-mix(in srgb, var(--chip) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--chip) 10%, transparent);
+  color: var(--chip);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.chip:hover span {
+  background: color-mix(in srgb, var(--chip) 18%, transparent);
+}
+
+.chip input:checked + span {
+  border-color: var(--chip);
+  background: color-mix(in srgb, var(--chip) 24%, transparent);
+  box-shadow: 0 0 0 1px var(--chip);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--joplin-url-color, #155bda);
+  outline-offset: 2px;
+}
+
+.title-field {
+  display: block;
+  font-weight: 600;
+}
+
+.title-field input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--joplin-divider-color, #cccccc);
+  border-radius: 8px;
+  background: var(--joplin-background-color);
+  color: var(--joplin-color);
+  font: inherit;
+  font-weight: 400;
+}
+
+.paste-form:has(.chip-wide input:checked) .title-field {
+  opacity: 0.45;
+}

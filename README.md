@@ -7,7 +7,10 @@ Markdown into formatted text instead of plain symbols or a code block.
 
 - **Ctrl+V:** pastes Markdown as formatted text
 - **Ctrl+Shift+V:** pastes the symbols as plain text
-- **Clipboard button:** always pastes as Markdown
+- **Clipboard button:** pastes formatted text, or puts it all in one
+  colored callout box
+- **Edit menu:** has the same commands, if the window is too small to
+  show the button
 
 Colored callouts need the "Markdown Alerts and Formatting Commands"
 plugin, version 1.8.2 or newer.
